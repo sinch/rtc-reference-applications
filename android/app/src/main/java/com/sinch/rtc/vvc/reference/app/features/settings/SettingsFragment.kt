@@ -144,16 +144,7 @@ class SettingsFragment : ViewBindingFragment<FragmentSettingsBinding>(R.layout.f
             ).forEach {
                 it.isVisible = isAnyUserLoggedIn
             }
-            listOf(
-                binding.configsInputLayout,
-                binding.configsDropdown,
-                binding.appKeyInputLayout,
-                binding.appSecretInputLayout,
-                binding.environmentInputLayout,
-                binding.cliInputLayout
-            ).forEach {
-                it.isEnabled = !isAnyUserLoggedIn
-            }
+            updateConfigInputsState()
             binding.updateDevSettingsButton.isVisible = !isAnyUserLoggedIn && BuildConfig.SHOW_DEBUG_INFO
             if (user != null) {
                 adjustUiForLoggedInUser(user)
@@ -165,19 +156,26 @@ class SettingsFragment : ViewBindingFragment<FragmentSettingsBinding>(R.layout.f
         }
 
         viewModel.devDataLiveData.observe(viewLifecycleOwner) {
-            listOf(
-                binding.appKeyInputEditText,
-                binding.appSecretInputEditText,
-                binding.environmentInputEditText,
-                binding.cliInputEditText
-            ).forEach { textInput ->
-                textInput.isEnabled = it.isCustom
-            }
+            updateConfigInputsState()
             binding.configsDropdown.setText(it.name, false)
             binding.appKeyInputEditText.setText(it.appKey)
             binding.appSecretInputEditText.setText(it.appSecret)
             binding.environmentInputEditText.setText(it.environment)
             binding.cliInputEditText.setText(it.cli)
+        }
+    }
+
+    private fun updateConfigInputsState() {
+        val isAnyUserLoggedIn = (viewModel.loggedInUser.value != null)
+        val isCustomConfigSelected = viewModel.devDataLiveData.value?.isCustom == true
+        binding.configsInputLayout.isEnabled = !isAnyUserLoggedIn
+        listOf(
+            binding.appKeyInputLayout,
+            binding.appSecretInputLayout,
+            binding.environmentInputLayout,
+            binding.cliInputLayout
+        ).forEach {
+            it.isEnabled = !isAnyUserLoggedIn && isCustomConfigSelected
         }
     }
 

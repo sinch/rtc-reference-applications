@@ -40,7 +40,6 @@ class CallHistoryViewModel(
     }
 
     override fun onAudioClicked(item: CallItem) {
-        saveNewCallHistoryItem(item)
         navigationEventsMutable.postValue(OutGoingCall(saveNewCallHistoryItem(item)))
     }
 

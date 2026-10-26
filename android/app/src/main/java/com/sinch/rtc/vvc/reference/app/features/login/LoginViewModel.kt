@@ -226,7 +226,16 @@ class LoginViewModel(
             CallItem(CallType.AppToPhone, "+481234569", Date(1614845967000), userId = userId),
             CallItem(CallType.AppToAppVideo, "aleks3", Date(161482127000), userId = userId),
             CallItem(CallType.AppToAppAudio, "aleks4", Date(1612441527000), userId = userId),
-            CallItem(CallType.AppToSip, "alek@sinch.com", Date(1609762827000), userId = userId)
+            CallItem(CallType.AppToSip, "alek@sinch.com", Date(1609762827000), userId = userId),
+            CallItem(CallType.DialToPhone, "+14155550101", Date(1614849000000), userId = userId),
+            CallItem(
+                CallType.DialToVoiceRelay,
+                "wss://example.com/agent",
+                Date(1614848000000),
+                serviceId = "demo-service-id",
+                userId = userId
+            ),
+            CallItem(CallType.DialToStream, "wss://example.com/audio", Date(1614847000000), userId = userId)
         )
 
         if (callDao.loadCallHistoryOfUser(userId).isEmpty()) {

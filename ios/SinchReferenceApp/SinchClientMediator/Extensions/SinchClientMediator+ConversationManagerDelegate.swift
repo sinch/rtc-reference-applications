@@ -61,6 +61,15 @@ extension SinchClientMediator: ConversationManagerDelegate {
       return
     }
 
+    let serviceId = callServiceIds[action.conversationUUID.uuidString] ?? ""
+    let dialOptionsJSON: [String: Any]
+    do {
+      dialOptionsJSON = try DialOptionsJSON.parse(callDialOptionsJSON[action.conversationUUID.uuidString] ?? "")
+    } catch {
+      action.fail()
+      callStartedCallback?(.failure(error))
+      return
+    }
     let callResult: Result<SinchCall, Error>
 
     // To perform different calls (audio, video, phone), different methods should be invoked depending on call type.
@@ -70,10 +79,21 @@ extension SinchClientMediator: ConversationManagerDelegate {
       case .video:
         callResult = callClient.videoCallToUser(withId: recipientIdentifier)
       case .phone:
-        // To perform calls, CLI should be set and calling number provided.
         callResult = callClient.callPhoneNumber(recipientIdentifier)
+      case .dialPhone:
+        let options = DialOptionsJSON.phoneNumberOptions(json: dialOptionsJSON, serviceId: serviceId)
+        callResult = callClient.dialPhoneNumber(recipientIdentifier, options: options)
       case .sip:
         callResult = callClient.callSIP(recipientIdentifier)
+      case .dialSip:
+        let options = DialOptionsJSON.sipOptions(json: dialOptionsJSON, serviceId: serviceId)
+        callResult = callClient.dialSip(recipientIdentifier, options: options)
+      case .dialStream:
+        let options = DialOptionsJSON.streamOptions(json: dialOptionsJSON, serviceId: serviceId)
+        callResult = callClient.dialStream(recipientIdentifier, options: options)
+      case .dialVoiceRelay:
+        let options = DialOptionsJSON.voiceRelayOptions(json: dialOptionsJSON, serviceId: serviceId)
+        callResult = callClient.dialVoiceRelay(recipientIdentifier, options: options)
       case .conference:
         callResult = callClient.callConference(withId: recipientIdentifier)
     }

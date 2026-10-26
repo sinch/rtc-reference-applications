@@ -30,8 +30,19 @@ final class SinchClientMediator: NSObject {
     case audio
     case video
     case phone
+    case dialPhone
     case sip
+    case dialSip
+    case dialStream
+    case dialVoiceRelay
     case conference
+
+    var isDial: Bool {
+      switch self {
+        case .dialPhone, .dialSip, .dialStream, .dialVoiceRelay: return true
+        case .audio, .video, .phone, .sip, .conference: return false
+      }
+    }
   }
 
   var clientStartedCallback: ClientStartedCallback!
@@ -64,6 +75,8 @@ final class SinchClientMediator: NSObject {
   }
 
   private(set) var callTypes: [String: CallType] = [:]
+  private(set) var callServiceIds: [String: String] = [:]
+  private(set) var callDialOptionsJSON: [String: String] = [:]
 
   var currentCall: SinchCall? {
     callRegistry.activeSinchCalls.first {
@@ -189,11 +202,30 @@ final class SinchClientMediator: NSObject {
     self.communicationService = SinchLiveCommunicationKitService(delegate: self)
   }
 
-  func call(destination userId: String, type: CallType, with callback: @escaping CallStartedCallback) {
+  func call(destination userId: String,
+            type: CallType,
+            serviceId: String = "",
+            dialOptionsJSON: String = "",
+            with callback: @escaping CallStartedCallback) {
+    if type.isDial {
+      do {
+        _ = try DialOptionsJSON.parse(dialOptionsJSON)
+      } catch {
+        os_log("Invalid dial options JSON: %{public}@",
+               log: .sinchOSLog(for: SinchClientMediator.identifier),
+               type: .error,
+               error.localizedDescription)
+        callback(.failure(error))
+        return
+      }
+    }
+
     let uuid = UUID()
 
     callStartedCallback = callback
     callTypes[uuid.uuidString] = type
+    callServiceIds[uuid.uuidString] = serviceId
+    callDialOptionsJSON[uuid.uuidString] = type.isDial ? dialOptionsJSON : ""
 
     let errorCompletion: (Error?) -> Void = { [weak self] error in
       guard let self = self, let error = error else { return }

@@ -37,6 +37,8 @@ data class CallItem(
     @TypeConverters(EndCauseConverter::class)
     val endCause: CallEndCause? = null,
     val errorMessage: String? = null,
+    val serviceId: String? = null,
+    val dialOptions: String? = null,
     @PrimaryKey(autoGenerate = true) val itemId: Long = 0,
     @ColumnInfo(name = Constants.CALL_ITEM_USER_ID_COLUMN_NAME) val userId: String = ""
 ) : Parcelable {
@@ -68,6 +70,9 @@ data class CallItem(
 fun CallItem.constructDetailsInfo(context: Context): String {
     val dateTime = DateFormat.getDateTimeInstance()
     return StringBuilder().apply {
+        appendLine(context.getString(R.string.call_type_detail, type.newCallLabel(context)))
+        appendLineIfValuePresent(context.getString(R.string.service_id_detail), serviceId)
+        appendLineIfValuePresent(context.getString(R.string.dial_options_detail), dialOptions)
         appendLine(
             String.format(
                 context.getString(

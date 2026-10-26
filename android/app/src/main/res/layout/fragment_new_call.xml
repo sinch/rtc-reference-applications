@@ -92,6 +92,23 @@
                     app:selectionRequired="true"
                     app:singleSelection="true" />
 
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/dialLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/choose_dial"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/dialTypeChipGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/destinationInputLayout"
                     android:layout_width="match_parent"
@@ -105,6 +122,43 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textNoSuggestions" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/serviceIdInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:hint="@string/service_id_hint"
+                    android:visibility="gone"
+                    app:startIconDrawable="@drawable/ic_baseline_info_24"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/serviceIdInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textNoSuggestions" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/dialOptionsInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:hint="@string/dial_options_hint"
+                    android:visibility="gone"
+                    app:errorEnabled="true"
+                    app:startIconDrawable="@drawable/ic_baseline_info_24"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/dialOptionsInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine|textNoSuggestions" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

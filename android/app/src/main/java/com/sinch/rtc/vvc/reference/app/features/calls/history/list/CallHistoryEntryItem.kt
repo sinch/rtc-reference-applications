@@ -5,6 +5,7 @@ import com.sinch.rtc.vvc.reference.app.R
 import com.sinch.rtc.vvc.reference.app.databinding.ItemCallHistoryBinding
 import com.sinch.rtc.vvc.reference.app.domain.calls.CallItem
 import com.sinch.rtc.vvc.reference.app.domain.calls.CallType
+import com.sinch.rtc.vvc.reference.app.domain.calls.newCallLabel
 import com.sinch.rtc.vvc.reference.app.utils.sectionedrecycler.BaseItem
 import java.text.DateFormat
 
@@ -43,7 +44,12 @@ data class CallHistoryEntryItem(
                 historyItemClickListener.onCalleeNameClicked(callItem)
             }
 
-            callTimeTextView.text = DateFormat.getTimeInstance().format(callItem.startDate)
+            val context = callTimeTextView.context
+            callTimeTextView.text = context.getString(
+                R.string.history_time_and_type,
+                DateFormat.getTimeInstance().format(callItem.startDate),
+                callItem.type.newCallLabel(context)
+            )
 
             iconVoice.setOnClickListener {
                 historyItemClickListener.onAudioClicked(callItem)

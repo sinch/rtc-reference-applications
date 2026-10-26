@@ -7,7 +7,6 @@ struct CallState {
   enum Status {
 
     case event(QualityEvent)
-    case addVideoTrack(UIView)
     case end(call: SinchCall?, duration: String)
     case none
   }
@@ -76,7 +75,10 @@ final class CallViewModel {
 
   init(call: SinchCall?, type: CallType, clientMediator: SinchClientMediator) {
     let availableAudioDevices = clientMediator.sinchClient?.audioController.availableAudioDevices() ?? []
-    self.state = CallState(couldHangUp: call?.direction == .outgoing,
+    let isActive = call?.state == .answered || call?.state == .established
+    self.state = CallState(couldHangUp: call?.direction == .outgoing || isActive,
+                           couldMute: isActive,
+                           couldEnableSpeaker: isActive,
                            availableDevices: availableAudioDevices)
 
     self.call = call
@@ -131,12 +133,12 @@ final class CallViewModel {
     update { $0.paused = !paused }
   }
 
-  func localVideoTrack() -> UIView {
-    guard let localView = clientMediator.sinchClient?.videoController.localView else {
-      return UIView()
-    }
+  var localVideoTrack: UIView? {
+    return clientMediator.sinchClient?.videoController.localView
+  }
 
-    return localView
+  var remoteVideoTrack: UIView? {
+    return clientMediator.sinchClient?.videoController.remoteView
   }
 
   func toggleSwitchCamera() {
@@ -293,11 +295,7 @@ extension CallViewModel: SinchClientMediatorObserver {
   }
 
   func callDidAddVideoTrack(_ call: SinchCall) {
-    guard let remoteView = clientMediator.sinchClient?.videoController.remoteView else { return }
-
-    os_log("Video is available and was added", type: .info)
-
-    update { $0.status = .addVideoTrack(remoteView) }
+    os_log("Video track added for call: %{public}@", type: .info, call.callId)
   }
 
   func callDidPauseVideoTrack(_ call: SinchCall) {

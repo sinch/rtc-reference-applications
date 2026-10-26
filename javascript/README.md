@@ -40,8 +40,13 @@ You can add multiple entries — they will appear in a dropdown on the login scr
 
 - voicecall - in-app to in-app voice (data to data voice)
 - videocall - in-app to in-app voice and video (data to data voice)
-- callnumber - in-app to telephone (data voice to PSTN)
-- callsip - in-app to sip (data to SIP)
+- numbercall - in-app to telephone (data voice to PSTN)
+- sipcall - in-app to SIP (data to SIP)
+- conferencecall - in-app conference calling
+- numberdial - Voice v2 phone number dial
+- sipdial - Voice v2 SIP dial
+- streamdial - Voice v2 Stream dial
+- voicerelaydial - Voice v2 Voice Relay dial
 
 ## Documentation
 

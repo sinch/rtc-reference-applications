@@ -18,6 +18,10 @@ struct MainState: Equatable {
     case recepientPhone(String)
     case sipIdentity(String)
     case conferenceId(String)
+    case dialServiceId(String)
+    case streamEndpoint(String)
+    case voiceRelayEndpoint(String)
+    case dialOptionsJSON(String)
   }
 
   var username: String
@@ -28,6 +32,10 @@ struct MainState: Equatable {
   var recepientPhone: String = ""
   var sipIdentity: String = ""
   var conferenceId: String = ""
+  var dialServiceId: String = ""
+  var streamEndpoint: String = ""
+  var voiceRelayEndpoint: String = ""
+  var dialOptionsJSON: String = ""
   var status: Status
 }
 
@@ -66,15 +74,24 @@ final class MainViewModel {
           $0.sipIdentity = identity
         case .conferenceId(let id):
           $0.conferenceId = id
+        case .dialServiceId(let serviceId):
+          $0.dialServiceId = serviceId
+        case .streamEndpoint(let endpoint):
+          $0.streamEndpoint = endpoint
+        case .voiceRelayEndpoint(let endpoint):
+          $0.voiceRelayEndpoint = endpoint
+        case .dialOptionsJSON(let json):
+          $0.dialOptionsJSON = json
       }
     }
   }
 
   func call(for type: CallType) {
-    guard !state.recepientName.isEmpty || !state.recepientPhone.isEmpty
-      || !state.sipIdentity.isEmpty || !state.conferenceId.isEmpty else {
+    guard !state.recepientName.isEmpty || !state.recepientPhone.isEmpty || !state.sipIdentity.isEmpty
+      || !state.conferenceId.isEmpty || !state.streamEndpoint.isEmpty || !state.voiceRelayEndpoint.isEmpty else {
       update {
-        let message = "Recipient name, SIP identity, Conference ID or Phone number should be provided."
+        let message = "Recipient name, SIP identity, Conference ID, Phone number, Stream or Voice Relay endpoint " +
+          "should be provided."
         $0.status = .error(message: message)
       }
       return
@@ -85,16 +102,22 @@ final class MainViewModel {
     switch type {
       case .audio, .video:
         destination = state.recepientName
-      case .phone:
+      case .phone, .dialPhone:
         destination = state.recepientPhone
-      case .sip:
+      case .sip, .dialSip:
         destination = state.sipIdentity
+      case .dialStream:
+        destination = state.streamEndpoint
+      case .dialVoiceRelay:
+        destination = state.voiceRelayEndpoint
       case .conference:
         destination = state.conferenceId
     }
 
     clientMediator.call(destination: destination,
-                        type: type) { [weak self] (result: Result<SinchCall, Error>) in
+                        type: type,
+                        serviceId: state.dialServiceId,
+                        dialOptionsJSON: state.dialOptionsJSON) { [weak self] (result: Result<SinchCall, Error>) in
       guard let self = self else { return }
 
       switch result {

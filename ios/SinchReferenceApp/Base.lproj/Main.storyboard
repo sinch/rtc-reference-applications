@@ -220,87 +220,208 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jhN-d3-w10">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                                <subviews>
-                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide SIP identity" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="xoI-QZ-9Kk">
-                                        <rect key="frame" x="48" y="457" width="297" height="44"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="44" id="wcN-Gy-4ns"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
-                                    </textField>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-SIP call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d0G-b6-yBV">
-                                        <rect key="frame" x="48" y="431" width="297" height="22"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="22" id="g6R-jG-GQv"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-PSTN call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="q6z-hg-IPq">
-                                        <rect key="frame" x="48" y="603" width="297" height="20"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-Conference call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1AH-9C-aYJ">
-                                        <rect key="frame" x="48" y="517" width="297" height="22"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="22" id="ebK-yK-UF5"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide Conference ID" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="Edq-qg-kpF">
-                                        <rect key="frame" x="48" y="543" width="297" height="44"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="44" id="fXo-2t-IL3"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
-                                    </textField>
-                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide phone number" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="bIs-Ek-qKA">
-                                        <rect key="frame" x="48" y="627" width="297" height="44"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="44" id="Cq1-cQ-M8y"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
-                                    </textField>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="v.0.0.0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nOq-9Z-I3E">
-                                        <rect key="frame" x="178.66666666666666" y="821" width="36" height="15"/>
-                                        <fontDescription key="fontDescription" type="system" weight="light" pointSize="12"/>
-                                        <color key="textColor" systemColor="secondaryLabelColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="4gY-a7-P3q">
+                                <rect key="frame" x="96.666666666666686" y="182" width="200" height="75"/>
                                 <constraints>
-                                    <constraint firstItem="bIs-Ek-qKA" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="1NS-1j-mbD"/>
-                                    <constraint firstItem="bIs-Ek-qKA" firstAttribute="top" secondItem="q6z-hg-IPq" secondAttribute="bottom" constant="4" id="HcF-TT-8Vw"/>
-                                    <constraint firstItem="xoI-QZ-9Kk" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="Io9-57-vOD"/>
-                                    <constraint firstAttribute="trailing" secondItem="bIs-Ek-qKA" secondAttribute="trailing" constant="48" id="JFx-01-hSu"/>
-                                    <constraint firstItem="Edq-qg-kpF" firstAttribute="top" secondItem="1AH-9C-aYJ" secondAttribute="bottom" constant="4" id="QIP-xk-dy5"/>
-                                    <constraint firstAttribute="trailing" secondItem="d0G-b6-yBV" secondAttribute="trailing" constant="48" id="Qja-IB-osw"/>
-                                    <constraint firstItem="xoI-QZ-9Kk" firstAttribute="top" secondItem="d0G-b6-yBV" secondAttribute="bottom" constant="4" id="S91-Rf-QJ6"/>
-                                    <constraint firstItem="Edq-qg-kpF" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="XRc-TL-t0n"/>
-                                    <constraint firstItem="nOq-9Z-I3E" firstAttribute="centerX" secondItem="jhN-d3-w10" secondAttribute="centerX" id="a4U-TW-Fz1"/>
-                                    <constraint firstAttribute="bottom" secondItem="nOq-9Z-I3E" secondAttribute="bottom" constant="16" id="cHC-LZ-ac8"/>
-                                    <constraint firstAttribute="trailing" secondItem="xoI-QZ-9Kk" secondAttribute="trailing" constant="48" id="fIi-L1-FCo"/>
-                                    <constraint firstItem="1AH-9C-aYJ" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="hfj-77-Jw0"/>
-                                    <constraint firstItem="q6z-hg-IPq" firstAttribute="top" secondItem="Edq-qg-kpF" secondAttribute="bottom" constant="16" id="irF-xP-aSC"/>
-                                    <constraint firstItem="q6z-hg-IPq" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="lCd-gk-n6t"/>
-                                    <constraint firstItem="1AH-9C-aYJ" firstAttribute="top" secondItem="xoI-QZ-9Kk" secondAttribute="bottom" constant="16" id="lMg-8l-3tB"/>
-                                    <constraint firstAttribute="trailing" secondItem="1AH-9C-aYJ" secondAttribute="trailing" constant="48" id="nCk-Ts-9Ik"/>
-                                    <constraint firstAttribute="trailing" secondItem="q6z-hg-IPq" secondAttribute="trailing" constant="48" id="pDQ-Mb-Hx5"/>
-                                    <constraint firstItem="d0G-b6-yBV" firstAttribute="leading" secondItem="jhN-d3-w10" secondAttribute="leading" constant="48" id="v9d-pJ-2Vv"/>
-                                    <constraint firstAttribute="trailing" secondItem="Edq-qg-kpF" secondAttribute="trailing" constant="48" id="yBV-74-hzu"/>
+                                    <constraint firstAttribute="height" constant="75" id="duq-xC-qKB"/>
+                                    <constraint firstAttribute="width" constant="200" id="q14-uf-LDc"/>
                                 </constraints>
-                            </view>
+                            </imageView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scr-Vw-001">
+                                <rect key="frame" x="24" y="270" width="345" height="380"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="jhN-d3-w10">
+                                        <rect key="frame" x="48" y="0.0" width="249" height="900"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cuP-hH-9gd">
+                                                <rect key="frame" x="0.0" y="0.0" width="249" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-app-001">
+                                                <rect key="frame" x="0.0" y="16" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-App call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ElQ-b4-V48">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="P74-2b-x9l"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide recipient name" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="PdR-my-u5J">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="amx-Ss-kqb"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-conf-001">
+                                                <rect key="frame" x="0.0" y="102" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-Conference call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1AH-9C-aYJ">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="ebK-yK-UF5"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide Conference ID" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="Edq-qg-kpF">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="fXo-2t-IL3"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-phone-001">
+                                                <rect key="frame" x="0.0" y="188" width="249" height="68"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-PSTN call / dial" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="q6z-hg-IPq">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide phone number" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="bIs-Ek-qKA">
+                                                        <rect key="frame" x="0.0" y="24" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="Cq1-cQ-M8y"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-sip-001">
+                                                <rect key="frame" x="0.0" y="272" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-Sip call / dial" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d0G-b6-yBV">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="g6R-jG-GQv"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide SIP identity" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="xoI-QZ-9Kk">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="wcN-Gy-4ns"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-strm-001">
+                                                <rect key="frame" x="0.0" y="358" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-Stream dial" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="strm-lb-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="strm-c-h01"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide stream endpoint (wss://...)" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="strm-tf-001">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="strm-c-h02"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-vrly-001">
+                                                <rect key="frame" x="0.0" y="444" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-VoiceRelay dial" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vrly-lb-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="vrly-c-h01"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide voice relay endpoint (wss://...)" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="vrly-tf-001">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="vrly-c-h02"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-dial-001">
+                                                <rect key="frame" x="0.0" y="530" width="249" height="68"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dial serviceID" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="diP-lb-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide service id (optional)" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="diP-tf-001">
+                                                        <rect key="frame" x="0.0" y="24" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="diP-c-h01"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" distribution="fill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="grp-json-001">
+                                                <rect key="frame" x="0.0" y="614" width="249" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dial options JSON (optional)" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="json-lb-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="249" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="json-c-h01"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide dial options JSON (optional)" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="json-tf-001">
+                                                        <rect key="frame" x="0.0" y="26" width="249" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="json-c-h02"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                                    </textField>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="jhN-d3-w10" firstAttribute="top" secondItem="scr-cl-001" secondAttribute="top" id="scr-c-001"/>
+                                    <constraint firstItem="jhN-d3-w10" firstAttribute="leading" secondItem="scr-cl-001" secondAttribute="leading" constant="48" id="scr-c-002"/>
+                                    <constraint firstItem="scr-cl-001" firstAttribute="trailing" secondItem="jhN-d3-w10" secondAttribute="trailing" constant="48" id="scr-c-003"/>
+                                    <constraint firstItem="scr-cl-001" firstAttribute="bottom" secondItem="jhN-d3-w10" secondAttribute="bottom" constant="24" id="scr-c-004"/>
+                                    <constraint firstItem="jhN-d3-w10" firstAttribute="width" secondItem="scr-fl-001" secondAttribute="width" constant="-96" id="scr-c-005"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="scr-cl-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="scr-fl-001"/>
+                            </scrollView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="n3A-Dg-5bw">
                                 <rect key="frame" x="24" y="680" width="345" height="44"/>
                                 <constraints>
@@ -329,34 +450,10 @@
                                     <action selector="call:" destination="fWq-ow-bYo" eventType="touchUpInside" id="F60-Dr-EAi"/>
                                 </connections>
                             </button>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Provide recipient name" textAlignment="natural" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="PdR-my-u5J">
-                                <rect key="frame" x="48" y="371" width="297" height="44"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="44" id="amx-Ss-kqb"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" autocorrectionType="no"/>
-                            </textField>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="App-to-App call" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ElQ-b4-V48">
-                                <rect key="frame" x="48" y="345" width="297" height="22"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="22" id="P74-2b-x9l"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="4gY-a7-P3q">
-                                <rect key="frame" x="96.666666666666686" y="182" width="200" height="75"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="75" id="duq-xC-qKB"/>
-                                    <constraint firstAttribute="width" constant="200" id="q14-uf-LDc"/>
-                                </constraints>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cuP-hH-9gd">
-                                <rect key="frame" x="48" y="269" width="297" height="0.0"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="v.0.0.0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nOq-9Z-I3E">
+                                <rect key="frame" x="178.66666666666666" y="821" width="36" height="15"/>
+                                <fontDescription key="fontDescription" type="system" weight="light" pointSize="12"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
@@ -367,39 +464,34 @@
                             <constraint firstItem="FcG-eS-aLn" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" constant="24" id="6hL-61-Oi3"/>
                             <constraint firstItem="4gY-a7-P3q" firstAttribute="centerX" secondItem="2Yn-5d-qBs" secondAttribute="centerX" id="6w7-Xr-jFb"/>
                             <constraint firstItem="n3A-Dg-5bw" firstAttribute="centerX" secondItem="2Yn-5d-qBs" secondAttribute="centerX" id="96g-j7-QoM"/>
-                            <constraint firstItem="ElQ-b4-V48" firstAttribute="top" secondItem="4gY-a7-P3q" secondAttribute="bottom" constant="88" id="9Cs-rk-vef"/>
-                            <constraint firstItem="cuP-hH-9gd" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" constant="48" id="AH0-be-tUS"/>
-                            <constraint firstItem="ElQ-b4-V48" firstAttribute="top" relation="greaterThanOrEqual" secondItem="cuP-hH-9gd" secondAttribute="bottom" constant="12" id="Dwd-Jq-4uh"/>
                             <constraint firstItem="qPz-VT-az1" firstAttribute="bottom" secondItem="FcG-eS-aLn" secondAttribute="bottom" constant="8" id="IHc-5a-9A5"/>
-                            <constraint firstItem="PdR-my-u5J" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" constant="48" id="INc-tU-BPI"/>
-                            <constraint firstItem="jhN-d3-w10" firstAttribute="top" secondItem="2Yn-5d-qBs" secondAttribute="top" id="JOs-9E-OUM"/>
-                            <constraint firstItem="ElQ-b4-V48" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" constant="48" id="LVQ-Vu-uib"/>
-                            <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="jhN-d3-w10" secondAttribute="trailing" id="Q2J-0f-ztf"/>
-                            <constraint firstItem="cuP-hH-9gd" firstAttribute="top" secondItem="4gY-a7-P3q" secondAttribute="bottom" constant="12" id="UhD-nh-ebW"/>
-                            <constraint firstItem="d0G-b6-yBV" firstAttribute="top" secondItem="PdR-my-u5J" secondAttribute="bottom" constant="16" id="X5S-eg-PcX"/>
-                            <constraint firstItem="jhN-d3-w10" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" id="Xba-Eo-XHi"/>
                             <constraint firstItem="n3A-Dg-5bw" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" constant="24" id="YAu-9Y-nsa"/>
                             <constraint firstItem="FcG-eS-aLn" firstAttribute="top" secondItem="n3A-Dg-5bw" secondAttribute="bottom" constant="8" id="Ywi-PJ-deV"/>
-                            <constraint firstItem="PdR-my-u5J" firstAttribute="top" secondItem="ElQ-b4-V48" secondAttribute="bottom" constant="4" id="ZEj-IL-afo"/>
-                            <constraint firstItem="PdR-my-u5J" firstAttribute="centerX" secondItem="2Yn-5d-qBs" secondAttribute="centerX" id="a4Z-JA-Lbl"/>
-                            <constraint firstAttribute="bottom" secondItem="jhN-d3-w10" secondAttribute="bottom" id="lOW-xr-H0K"/>
                             <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="n3A-Dg-5bw" secondAttribute="trailing" constant="24" id="pGA-Nx-Wkr"/>
-                            <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="cuP-hH-9gd" secondAttribute="trailing" constant="48" id="qiU-mm-5j5"/>
-                            <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="PdR-my-u5J" secondAttribute="trailing" constant="48" id="srn-7u-wAy"/>
-                            <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="ElQ-b4-V48" secondAttribute="trailing" constant="48" id="tjE-89-zOv"/>
                             <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="FcG-eS-aLn" secondAttribute="trailing" constant="24" id="uUh-dO-PsR"/>
+                            <constraint firstItem="scr-Vw-001" firstAttribute="top" secondItem="4gY-a7-P3q" secondAttribute="bottom" constant="12" id="scr-m-001"/>
+                            <constraint firstItem="scr-Vw-001" firstAttribute="leading" secondItem="qPz-VT-az1" secondAttribute="leading" id="scr-m-002"/>
+                            <constraint firstItem="qPz-VT-az1" firstAttribute="trailing" secondItem="scr-Vw-001" secondAttribute="trailing" id="scr-m-003"/>
+                            <constraint firstItem="scr-Vw-001" firstAttribute="bottom" secondItem="n3A-Dg-5bw" secondAttribute="top" constant="-16" id="scr-m-004"/>
+                            <constraint firstItem="nOq-9Z-I3E" firstAttribute="centerX" secondItem="2Yn-5d-qBs" secondAttribute="centerX" id="a4U-TW-Fz1"/>
+                            <constraint firstAttribute="bottom" secondItem="nOq-9Z-I3E" secondAttribute="bottom" constant="16" id="cHC-LZ-ac8"/>
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="backgroundView" destination="jhN-d3-w10" id="JUX-uT-RzX"/>
+                        <outlet property="backgroundView" destination="2Yn-5d-qBs" id="JUX-uT-RzX"/>
                         <outlet property="callButton" destination="FcG-eS-aLn" id="Yql-DZ-aUX"/>
                         <outlet property="conferenceTextField" destination="Edq-qg-kpF" id="u6g-uo-RGI"/>
-                        <outlet property="phoneLabel" destination="q6z-hg-IPq" id="vEe-Ig-eXg"/>
+                        <outlet property="dialServiceIdTextField" destination="diP-tf-001" id="diP-o-tf01"/>
+                        <outlet property="dialOptionsJSONTextField" destination="json-tf-001" id="json-o-tf01"/>
+                        <outlet property="fieldsStackView" destination="jhN-d3-w10" id="fld-o-stk01"/>
+                        <outlet property="phoneFieldsGroup" destination="grp-phone-001" id="phn-o-grp01"/>
                         <outlet property="phoneTextField" destination="bIs-Ek-qKA" id="1Xu-bV-9Ab"/>
                         <outlet property="recipientNameTextField" destination="PdR-my-u5J" id="itN-oq-KKk"/>
                         <outlet property="sipIdentityTextField" destination="xoI-QZ-9Kk" id="JDu-EB-0tl"/>
+                        <outlet property="streamEndpointTextField" destination="strm-tf-001" id="strm-o-tf01"/>
                         <outlet property="userLabel" destination="cuP-hH-9gd" id="lvh-xd-JbR"/>
                         <outlet property="versionLabel" destination="nOq-9Z-I3E" id="UoR-sD-IkO"/>
+                        <outlet property="voiceRelayEndpointTextField" destination="vrly-tf-001" id="vrly-o-tf01"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3wi-MS-jFd" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

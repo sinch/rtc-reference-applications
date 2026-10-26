@@ -21,11 +21,26 @@
     <string name="call_app_to_app_video">App-to-App Video</string>
     <string name="call_app_to_sip">App-to-Sip</string>
     <string name="call_app_to_conference">App-to-Conference</string>
+    <string name="call_dial_to_phone">Dial-to-Phone</string>
+    <string name="call_dial_to_sip">Dial-to-Sip</string>
+    <string name="call_dial_to_voice_relay">Dial-to-Voice-Relay</string>
+    <string name="call_dial_to_stream">Dial-to-Stream</string>
     <string name="choose_type">Choose type</string>
+    <string name="choose_dial">Choose dial</string>
+    <string name="service_id_hint">Service ID</string>
+    <string name="dial_options_hint">Options (JSON)</string>
+    <string name="dial_options_invalid">Invalid options: %s</string>
+    <string name="dial_options_example_sip">e.g. {\"transport\": \"TLS\", \"callHeaders\": {\"X-Custom\": \"value\"}}</string>
+    <string name="dial_options_example_voice_relay">e.g. {\"enableInterruptions\": true, \"ttsVoice\": \"alloy\", \"sttLanguage\": \"en-US\"}</string>
+    <string name="dial_options_example_stream">e.g. {\"streamOptions\": {\"codec\": \"PCMU\", \"sampleRate\": 8000}}</string>
     <string name="logged_in_template">Logged in as %s</string>
     <string name="version_text_template">Sinch - Version: %s</string>
 
     <!-- History screen -->
+    <string name="history_time_and_type">%1$s · %2$s</string>
+    <string name="call_type_detail">Type: %s</string>
+    <string name="service_id_detail">Service ID: %s</string>
+    <string name="dial_options_detail">Options: %s</string>
     <string name="started_at">Started at: %s</string>
     <string name="established_at">Established at: %s</string>
     <string name="ended_at">Ended at: %s</string>

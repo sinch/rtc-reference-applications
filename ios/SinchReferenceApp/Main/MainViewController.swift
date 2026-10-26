@@ -44,11 +44,7 @@ final class MainViewController: UIViewController {
     }
   }
 
-  @IBOutlet private var phoneLabel: UILabel! {
-    didSet {
-      phoneLabel.isHidden = viewModel.state.cli.isEmpty
-    }
-  }
+  @IBOutlet private var phoneFieldsGroup: UIStackView!
 
   @IBOutlet private var phoneTextField: UITextField! {
     didSet {
@@ -56,8 +52,48 @@ final class MainViewController: UIViewController {
 
       phoneTextField.keyboardType = .phonePad
       phoneTextField.textContentType = .telephoneNumber
+      phoneTextField.text = viewModel.state.recepientPhone
+    }
+  }
 
-      phoneTextField.isHidden = viewModel.state.cli.isEmpty
+  @IBOutlet private var dialServiceIdTextField: UITextField! {
+    didSet {
+      dialServiceIdTextField.delegate = self
+
+      dialServiceIdTextField.keyboardType = .default
+      dialServiceIdTextField.returnKeyType = .done
+      dialServiceIdTextField.autocapitalizationType = .none
+      dialServiceIdTextField.text = viewModel.state.dialServiceId
+    }
+  }
+
+  @IBOutlet private var streamEndpointTextField: UITextField! {
+    didSet {
+      streamEndpointTextField.delegate = self
+
+      streamEndpointTextField.keyboardType = .URL
+      streamEndpointTextField.returnKeyType = .done
+      streamEndpointTextField.autocapitalizationType = .none
+    }
+  }
+
+  @IBOutlet private var voiceRelayEndpointTextField: UITextField! {
+    didSet {
+      voiceRelayEndpointTextField.delegate = self
+
+      voiceRelayEndpointTextField.keyboardType = .URL
+      voiceRelayEndpointTextField.returnKeyType = .done
+      voiceRelayEndpointTextField.autocapitalizationType = .none
+    }
+  }
+
+  @IBOutlet private var dialOptionsJSONTextField: UITextField! {
+    didSet {
+      dialOptionsJSONTextField.delegate = self
+
+      dialOptionsJSONTextField.keyboardType = .default
+      dialOptionsJSONTextField.returnKeyType = .done
+      dialOptionsJSONTextField.autocapitalizationType = .none
     }
   }
 
@@ -76,9 +112,12 @@ final class MainViewController: UIViewController {
   @IBOutlet private var backgroundView: UIView! {
     didSet {
       let backgroundTapGesture = UITapGestureRecognizer(target: self, action: #selector(hideKeyboard))
+      backgroundTapGesture.cancelsTouchesInView = false
       backgroundView.addGestureRecognizer(backgroundTapGesture)
     }
   }
+
+  @IBOutlet private var fieldsStackView: UIStackView!
 
   var viewModel: MainViewModel!
 
@@ -88,6 +127,8 @@ final class MainViewController: UIViewController {
 
   override func viewDidLoad() {
     super.viewDidLoad()
+
+    fieldsStackView.setCustomSpacing(12, after: userLabel)
 
     assignTextUpdate()
 
@@ -130,6 +171,22 @@ final class MainViewController: UIViewController {
     configureTextDidChange(for: phoneTextField) { [weak self] text in
       self?.viewModel.set(.recepientPhone(text))
     }
+
+    configureTextDidChange(for: dialServiceIdTextField) { [weak self] text in
+      self?.viewModel.set(.dialServiceId(text))
+    }
+
+    configureTextDidChange(for: streamEndpointTextField) { [weak self] text in
+      self?.viewModel.set(.streamEndpoint(text))
+    }
+
+    configureTextDidChange(for: voiceRelayEndpointTextField) { [weak self] text in
+      self?.viewModel.set(.voiceRelayEndpoint(text))
+    }
+
+    configureTextDidChange(for: dialOptionsJSONTextField) { [weak self] text in
+      self?.viewModel.set(.dialOptionsJSON(text))
+    }
   }
 
   private func configureTextDidChange(for textField: UITextField, handler: @escaping ((String) -> Void)) {
@@ -144,17 +201,31 @@ final class MainViewController: UIViewController {
   }
 
   @IBAction private func call(_ sender: Any) {
+    prepareActionSheet(title: "Choose a call type",
+                       message: "Create a new call with:",
+                       actions: callTypeActions())
+  }
+
+  private func callTypeActions() -> [UIAlertAction] {
     let audioCall: CallType? = !viewModel.state.recepientName.isEmpty ? .audio : nil
     let videoCall: CallType? = !viewModel.state.recepientName.isEmpty ? .video : nil
-    let phoneCall: CallType? = !viewModel.state.recepientPhone.isEmpty ? .phone : nil
+    let phoneCall: CallType? = !viewModel.state.recepientPhone.isEmpty && !viewModel.state.cli.isEmpty ? .phone : nil
+    let dialCall: CallType? = !viewModel.state.recepientPhone.isEmpty ? .dialPhone : nil
     let sipCall: CallType? = !viewModel.state.sipIdentity.isEmpty ? .sip : nil
+    let sipDialCall: CallType? = !viewModel.state.sipIdentity.isEmpty ? .dialSip : nil
+    let streamDialCall: CallType? = !viewModel.state.streamEndpoint.isEmpty ? .dialStream : nil
+    let voiceRelayDialCall: CallType? = !viewModel.state.voiceRelayEndpoint.isEmpty ? .dialVoiceRelay : nil
     let conferenceCall: CallType? = !viewModel.state.conferenceId.isEmpty ? .conference : nil
 
     var actions: [UIAlertAction] = [audioCall,
                                     videoCall,
-                                    sipCall,
                                     conferenceCall,
-                                    phoneCall]
+                                    phoneCall,
+                                    dialCall,
+                                    sipCall,
+                                    sipDialCall,
+                                    streamDialCall,
+                                    voiceRelayDialCall]
       .compactMap { $0 }
       .map { type in
         let title: String
@@ -163,8 +234,12 @@ final class MainViewController: UIViewController {
           case .audio: title = "Audio App-to-App"
           case .video: title = "Video App-to-App"
           case .sip: title = "SIP Call"
+          case .dialSip: title = "SIP Dial"
+          case .dialStream: title = "Stream Dial"
+          case .dialVoiceRelay: title = "Voice Relay Dial"
           case .conference: title = "Conference Call"
           case .phone: title = "Phone Call"
+          case .dialPhone: title = "Phone Dial"
         }
 
         return UIAlertAction(title: title, style: .default) { [weak self] _ in
@@ -174,12 +249,9 @@ final class MainViewController: UIViewController {
         }
       }
 
-    let cancel = UIAlertAction(title: "Cancel", style: .cancel)
-    actions.append(cancel)
+    actions.append(UIAlertAction(title: "Cancel", style: .cancel))
 
-    prepareActionSheet(title: "Choose a call type",
-                       message: "Create a new call with:",
-                       actions: actions.compactMap { $0 })
+    return actions
   }
 
   @IBAction private func logout(_ sender: Any) {

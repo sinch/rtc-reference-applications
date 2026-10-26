@@ -74,6 +74,11 @@ export default class NumberCallUI {
 
   onCallRinging(call) {
     this.setStatus(`Call ringing ${call.remoteUserId}`);
+    if (call.isEarlyMedia) {
+      console.log(`Early media available for call ${call.id}`);
+      this.ringToneAudio?.pause();
+      this.playAudio(call);
+    }
   }
 
   onCallAnswered(call) {

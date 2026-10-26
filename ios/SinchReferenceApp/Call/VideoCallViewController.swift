@@ -64,6 +64,8 @@ final class VideoCallViewController: UIViewController {
 
   private var cancellableBag = Set<AnyCancellable>()
 
+  private var hasAttachedVideoTracks = false
+
   // Video effects are only relevant to video calls, hence these live in this controller only.
   @IBOutlet private var localVideoEffectButton: UIButton! {
     didSet {
@@ -95,7 +97,6 @@ final class VideoCallViewController: UIViewController {
     super.viewDidLoad()
 
     buttonsStack.isHidden = true
-    localVideoView.addSubview(viewModel.localVideoTrack())
 
     assignEnablability()
     assignPresentation()
@@ -118,8 +119,6 @@ final class VideoCallViewController: UIViewController {
                                                 triggered: event.triggered,
                                                 for: self.view)
             banner.show()
-          case .addVideoTrack(let remoteView):
-            self.remoteVideoView.addSubview(remoteView)
           case .end(let call, let duration):
             self.dismiss(animated: true, completion: { [weak self] in
               guard let self = self else { return }
@@ -131,6 +130,22 @@ final class VideoCallViewController: UIViewController {
         }
       }
       .store(in: &cancellableBag)
+  }
+
+  override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+
+    guard !hasAttachedVideoTracks else { return }
+
+    if let localVideoTrack = viewModel.localVideoTrack {
+      localVideoView.addSubview(localVideoTrack)
+    }
+
+    if let remoteVideoTrack = viewModel.remoteVideoTrack {
+      remoteVideoView.addSubview(remoteVideoTrack)
+    }
+
+    hasAttachedVideoTracks = true
   }
 
   private func assignEnablability() {

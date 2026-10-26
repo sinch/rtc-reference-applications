@@ -7,11 +7,6 @@ import {
 
 const keyVisibilityElem = document.getElementById("keyVisibility");
 const secretVisibilityElem = document.getElementById("secretVisibility");
-const videoCallBtn = document.getElementById("videocall");
-const voiceCallBtn = document.getElementById("voicecall");
-const numberCallBtn = document.getElementById("numbercall");
-const sipCallBtn = document.getElementById("sipcall");
-const conferenceCallBtn = document.getElementById("conferencecall");
 const erroContainer = document.getElementById("errorContainer");
 const errorMessage = document.getElementById("errorMessage");
 const loginForm = document.getElementById("loginForm");
@@ -85,13 +80,7 @@ const showError = (message, { blocking = true } = {}) => {
   errorMessage.innerHTML = message;
 };
 
-[
-  videoCallBtn,
-  voiceCallBtn,
-  numberCallBtn,
-  sipCallBtn,
-  conferenceCallBtn,
-].forEach((btn) => {
+document.querySelectorAll(".demo-button").forEach((btn) => {
   btn.addEventListener("click", demo);
 });
 

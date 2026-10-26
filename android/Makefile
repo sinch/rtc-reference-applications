@@ -1,10 +1,10 @@
 .PHONY: sync clean build
 .DEFAULT_GOAL := build
-SDK_VERSION=6.30.3
+SDK_VERSION=6.31.9
 
 
 
-SDK_REVISION=b924efd4
+SDK_REVISION=19906a50
 
 
 

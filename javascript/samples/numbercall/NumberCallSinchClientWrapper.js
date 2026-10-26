@@ -4,11 +4,19 @@ import {
   getApplicationKey,
   getEnvironmentHost,
   setText,
+  showNotification,
 } from "../common/common.js";
 import NumberCallUI from "./NumberCallUI.js";
 
 export default class NumberCallSinchClientWrapper {
-  constructor() {
+  /**
+   * @param startCall Optional `(callClient, destination) => call`;
+   *   defaults to Voice v1 `callPhoneNumber`.
+   */
+  constructor(startCall) {
+    this.startCall =
+      startCall ??
+      ((callClient, destination) => callClient.callPhoneNumber(destination));
     this.ui = new NumberCallUI(this);
   }
 
@@ -28,10 +36,22 @@ export default class NumberCallSinchClientWrapper {
     return {
       onClientStarted: () => {
         this.ui.getInput("to", "call", async (destination) => {
-          setText("call", "Hangup");
-          const call =
-            await this.sinchClient.callClient.callPhoneNumber(destination);
-          this.#outboundCall(call);
+          try {
+            const trimmedDestination = destination.trim();
+            if (!trimmedDestination) {
+              throw new Error("Destination is required.");
+            }
+            setText("call", "Hangup");
+            const call = await this.startCall(
+              this.sinchClient.callClient,
+              trimmedDestination,
+            );
+            this.#outboundCall(call);
+          } catch (error) {
+            setText("call", "Call");
+            showNotification({ message: error.message, isSuccess: false });
+            console.error(error);
+          }
         });
       },
 

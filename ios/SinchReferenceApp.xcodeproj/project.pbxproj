@@ -51,6 +51,7 @@
 		AECBB3B42E72BE2500992521 /* SinchClientMediator+SinchCallClientDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECBB39A2E72BE2500992521 /* SinchClientMediator+SinchCallClientDelegate.swift */; };
 		AECBB3B52E72BE2500992521 /* SinchClientMediator+CXProviderDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECBB3982E72BE2500992521 /* SinchClientMediator+CXProviderDelegate.swift */; };
 		AECBB3B62E72BE2500992521 /* CallError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECBB39E2E72BE2500992521 /* CallError.swift */; };
+		AECBB3D12E72BE2500992521 /* DialOptionsJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECBB3D02E72BE2500992521 /* DialOptionsJSON.swift */; };
 		AEE9CD6E299CD36E00F860C3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE9CD6D299CD36E00F860C3 /* AppDelegate.swift */; };
 		AEE9CD77299CD36F00F860C3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AEE9CD76299CD36F00F860C3 /* Assets.xcassets */; };
 		AEE9CD7A299CD36F00F860C3 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AEE9CD78299CD36F00F860C3 /* LaunchScreen.storyboard */; };
@@ -127,6 +128,7 @@
 		AECBB39B2E72BE2500992521 /* SinchClientMediator+SinchCallDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SinchClientMediator+SinchCallDelegate.swift"; sourceTree = "<group>"; };
 		AECBB39C2E72BE2500992521 /* SinchClientMediator+SinchClientDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SinchClientMediator+SinchClientDelegate.swift"; sourceTree = "<group>"; };
 		AECBB39E2E72BE2500992521 /* CallError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallError.swift; sourceTree = "<group>"; };
+		AECBB3D02E72BE2500992521 /* DialOptionsJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialOptionsJSON.swift; sourceTree = "<group>"; };
 		AECBB39F2E72BE2500992521 /* CallRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallRegistry.swift; sourceTree = "<group>"; };
 		AECBB3A02E72BE2500992521 /* SinchJWT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SinchJWT.swift; sourceTree = "<group>"; };
 		AECBB3A12E72BE2500992521 /* Synchronized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Synchronized.swift; sourceTree = "<group>"; };
@@ -289,6 +291,7 @@
 			children = (
 				AECBB39E2E72BE2500992521 /* CallError.swift */,
 				AECBB39F2E72BE2500992521 /* CallRegistry.swift */,
+				AECBB3D02E72BE2500992521 /* DialOptionsJSON.swift */,
 				AECBB3A02E72BE2500992521 /* SinchJWT.swift */,
 				AECBB3A12E72BE2500992521 /* Synchronized.swift */,
 			);
@@ -500,6 +503,7 @@
 				AECBB3B42E72BE2500992521 /* SinchClientMediator+SinchCallClientDelegate.swift in Sources */,
 				AECBB3B52E72BE2500992521 /* SinchClientMediator+CXProviderDelegate.swift in Sources */,
 				AECBB3B62E72BE2500992521 /* CallError.swift in Sources */,
+				AECBB3D12E72BE2500992521 /* DialOptionsJSON.swift in Sources */,
 				AECBB38B2E72BDE900992521 /* LoginViewModel.swift in Sources */,
 				AECBB3812E72BDBF00992521 /* Int+TimePresentation.swift in Sources */,
 				AECBB3822E72BDBF00992521 /* UIViewController+Alert.swift in Sources */,

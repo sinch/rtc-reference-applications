@@ -253,6 +253,23 @@ select.form-control {
   justify-content: center;
 }
 
+/* Section labels above call/dial button groups */
+.section-label {
+  margin-top: 24px;
+}
+
+/* Tighten the gap between a section label and its buttons */
+.section-label + .button-group {
+  margin-top: 10px;
+}
+
+/* Single-button group: keep each button the same width as the 5-button row
+   by laying it out on the same 5-column track. */
+.button-group--single {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
 .demo-button,
 .btn-small {
   background: #059688;
@@ -480,6 +497,12 @@ select.form-control {
   font-size: 14px;
   color: #37474f;
   margin-left: 0px;
+}
+
+.input-field .prefix ~ input[type="text"],
+.input-field .prefix ~ input[type="password"] {
+  width: calc(100% - 4.8rem);
+  padding-right: 52px;
 }
 
 .input-field input[type="text"]:focus,
