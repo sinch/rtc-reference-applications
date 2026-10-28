@@ -32,7 +32,7 @@ extension SinchClientMediator: SinchCallDelegate {
   }
 
   func callDidProgress(_ call: SinchCall) {
-    if let uuid = self.callRegistry.uuid(from: call.callId), call.direction == .outgoing {
+    if let uuid = self.callRegistry.uuid(for: call), call.direction == .outgoing {
       self.reportCallProgressed(call, with: uuid)
     }
 
@@ -54,7 +54,7 @@ extension SinchClientMediator: SinchCallDelegate {
   }
 
   func callDidAnswer(_ call: SinchRTC.SinchCall) {
-    if let uuid = self.callRegistry.uuid(from: call.callId), call.direction == .outgoing {
+    if let uuid = self.callRegistry.uuid(for: call), call.direction == .outgoing {
       self.reportCallAnswered(call, with: uuid)
     }
 
@@ -80,7 +80,7 @@ extension SinchClientMediator: SinchCallDelegate {
       call.delegate = nil
     }
 
-    if let uuid = self.callRegistry.uuid(from: call.callId) {
+    if let uuid = self.callRegistry.uuid(for: call) {
       self.reportCallEnded(call, with: uuid)
     }
 
@@ -89,7 +89,7 @@ extension SinchClientMediator: SinchCallDelegate {
            type: .info,
            call.callId)
 
-    self.callRegistry.removeSinchCall(withId: call.callId)
+    self.callRegistry.removeSinchCall(call)
 
     os_log("%{public}@", call.details.toString)
 

@@ -77,7 +77,7 @@ extension SinchClientMediator: CXProviderDelegate {
     switch callResult {
       case .success(let call):
         self.callRegistry.addSinchCall(call)
-        self.callRegistry.map(uuid: action.callUUID, to: call.callId)
+        self.callRegistry.map(uuid: action.callUUID, to: call)
 
         // Assigning the delegate of the newly created SinchCall.
         // To track call establishment, progress and ending.

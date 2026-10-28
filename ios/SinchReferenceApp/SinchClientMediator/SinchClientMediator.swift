@@ -260,7 +260,7 @@ final class SinchClientMediator: NSObject {
   }
 
   func end(call: SinchCall) {
-    guard let uuid = callRegistry.uuid(from: call.callId) else { return }
+    guard let uuid = callRegistry.uuid(for: call) else { return }
 
     let errorCompletion: (Error?) -> Void = { [weak self] error in
       guard let self = self else { return }
@@ -409,6 +409,6 @@ extension SinchClientMediator {
     }
 
     call.hangup()
-    callRegistry.removeSinchCall(withId: callId)
+    callRegistry.removeSinchCall(call)
   }
 }

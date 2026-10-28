@@ -101,7 +101,7 @@ extension SinchClientMediator: ConversationManagerDelegate {
     switch callResult {
       case .success(let call):
         self.callRegistry.addSinchCall(call)
-        self.callRegistry.map(uuid: action.conversationUUID, to: call.callId)
+        self.callRegistry.map(uuid: action.conversationUUID, to: call)
 
         // Assigning the delegate of the newly created SinchCall.
         // To track call establishment, progress and ending.
