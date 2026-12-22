@@ -2,7 +2,8 @@
 
 set -euo pipefail
 
-readonly SDK_VERSION="5.47.17%2b2f078cb4"
+readonly SDK_VERSION="5.49.9%2b3cb5c284"
+
 
 
 
