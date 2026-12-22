@@ -16,7 +16,7 @@ class SharedPrefsManager(private val appContext: Application) {
         private const val CLI_KEY = "cli"
         private const val IS_CUSTOM_ENV_KEY = "is_custom_key"
         private const val USED_DEF_NAME_KEY = "def_pos_key"
-        private const val FCM_REG_TOKEN_KEY = "fcm_token"
+        private const val FCM_FID_KEY = "fcm_fid"
         private const val HMS_REG_TOKEN_KEY = "hms_token"
         private const val PUSH_PROVIDER_KEY = "push_provider"
     }
@@ -90,10 +90,10 @@ class SharedPrefsManager(private val appContext: Application) {
             preferences[ENV_KEY] = value
         }
 
-    var fcmRegistrationToken: String
-        get() = preferences[FCM_REG_TOKEN_KEY, ""]
+    var fcmFid: String
+        get() = preferences[FCM_FID_KEY, ""]
         set(value) {
-            preferences[FCM_REG_TOKEN_KEY] = value
+            preferences[FCM_FID_KEY] = value
         }
 
     var hmsRegistrationToken: String

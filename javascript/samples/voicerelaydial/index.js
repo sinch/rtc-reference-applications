@@ -11,7 +11,7 @@ renderOutboundAudioDialPage({
   destinationPlaceholder:
     "Enter Voice Relay URL, for example wss://example.com/agent",
   parametersPlaceholder:
-    'Parameters (JSON), for example {"enableInterruptions":true,"ttsVoice":"Emma","sttLanguage":"en-US"}',
+    'Parameters (JSON), for example {"enableInterruptions":true,"ttsVoice":"Emma","sttLanguage":"en-US","callHeaders":[{"key":"X-Custom","value":"a"}]}',
   icon: "settings_input_antenna",
 });
 

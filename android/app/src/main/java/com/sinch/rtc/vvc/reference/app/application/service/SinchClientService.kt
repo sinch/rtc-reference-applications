@@ -28,6 +28,7 @@ import com.sinch.android.rtc.calling.CallController
 import com.sinch.android.rtc.calling.CallControllerListener
 import com.sinch.rtc.vvc.reference.app.BuildConfig
 import com.sinch.rtc.vvc.reference.app.R
+import com.sinch.rtc.vvc.reference.app.application.fcm.FcmFidRegistry
 import com.sinch.rtc.vvc.reference.app.domain.push.PushProvider
 import com.sinch.rtc.vvc.reference.app.features.calls.incoming.IncomingCallInitialAction
 import com.sinch.rtc.vvc.reference.app.features.calls.incoming.IncomingCallInitialData
@@ -37,6 +38,13 @@ import com.sinch.rtc.vvc.reference.app.storage.prefs.SharedPrefsManager
 import com.sinch.rtc.vvc.reference.app.utils.jwt.FakeJWTFetcher
 import com.sinch.rtc.vvc.reference.app.utils.jwt.JWTFetcher
 import com.sinch.rtc.vvc.reference.app.utils.mvvm.ConsumableEventsLiveData
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.io.File
 
 class SinchClientService : Service(), SinchClientListener, CallControllerListener, NewCallHook {
@@ -83,13 +91,25 @@ class SinchClientService : Service(), SinchClientListener, CallControllerListene
     }
     private val appConfig get() = prefsManager.usedConfig
 
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private var pendingClientStart: Job? = null
+
     private var sinchClientInstance: SinchClient? = null
 
     private val registrationStatusMutable = MutableLiveData(SinchRegistrationStatus())
 
     override fun onCreate() {
         super.onCreate()
-        userDao.loadLoggedInUser()?.let { buildAndStartClient(it.id) }
+        if (userDao.loadLoggedInUser() == null) return
+        val usesHms = PushProvider.fromName(prefsManager.selectedPushProvider) == PushProvider.HMS &&
+            BuildConfig.HMS_AVAILABLE
+        pendingClientStart = serviceScope.launch {
+            if (!usesHms) {
+                FcmFidRegistry.getInstance(this@SinchClientService).fid.first { it.isNotEmpty() }
+            }
+            userDao.loadLoggedInUser()?.let { buildAndStartClient(it.id) }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -106,6 +126,7 @@ class SinchClientService : Service(), SinchClientListener, CallControllerListene
 
     override fun onDestroy() {
         Log.d(TAG, "onDestroy gets called")
+        serviceScope.cancel()
         sinchClientInstance?.terminateGracefully()
         sinchClientInstance = null
         super.onDestroy()
@@ -150,7 +171,7 @@ class SinchClientService : Service(), SinchClientListener, CallControllerListene
                 }
                 PushConfiguration.fcmPushConfigurationBuilder()
                     .senderID(senderID)
-                    .registrationToken(prefsManager.fcmRegistrationToken)
+                    .fid(prefsManager.fcmFid)
                     .build()
             }
         }
@@ -309,9 +330,13 @@ class SinchClientService : Service(), SinchClientListener, CallControllerListene
         val newCallHook: NewCallHook get() = this@SinchClientService
         val registrationStatus: LiveData<SinchRegistrationStatus> get() = registrationStatusMutable
 
-        fun startRegistration(userId: String) = buildAndStartClient(userId)
+        fun startRegistration(userId: String) {
+            pendingClientStart?.cancel()
+            buildAndStartClient(userId)
+        }
 
         fun cancelRegistration() {
+            pendingClientStart?.cancel()
             sinchClientInstance?.terminateGracefully()
             sinchClientInstance = null
             registrationStatusMutable.value = SinchRegistrationStatus()

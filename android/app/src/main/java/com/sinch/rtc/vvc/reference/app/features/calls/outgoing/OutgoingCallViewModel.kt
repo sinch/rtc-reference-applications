@@ -10,6 +10,7 @@ import com.sinch.android.rtc.calling.Call
 import com.sinch.android.rtc.calling.CallController
 import com.sinch.android.rtc.calling.CallListener
 import com.sinch.android.rtc.calling.CallState
+import com.sinch.gson.JsonSyntaxException
 import com.sinch.rtc.vvc.reference.app.application.service.NewCallHook
 import com.sinch.rtc.vvc.reference.app.domain.calls.CallDao
 import com.sinch.rtc.vvc.reference.app.domain.calls.CallItem
@@ -77,6 +78,9 @@ class OutgoingCallViewModel(
                 .apply { addCallListener(this@OutgoingCallViewModel) }
         } catch (e: MissingPermissionException) {
             permissionsRequiredEvent.postValue(callItem.type.requiredPermissions)
+        } catch (e: JsonSyntaxException) {
+            Log.e(TAG, "Invalid dial options ${callItem.dialOptions}", e)
+            navigationEvents.postValue(Back)
         }
         sinchCall?.let {
             newCallHook.onNewSinchCall(it)

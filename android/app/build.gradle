@@ -131,7 +131,7 @@ dependencies {
     implementation "com.google.android.material:material:$material_design_version"
 
     // FCM
-    implementation "com.google.firebase:firebase-messaging:24.1.1"
+    implementation "com.google.firebase:firebase-messaging:25.1.3"
 
     // HMS Push
     implementation "com.huawei.hms:push:$hms_push_version"

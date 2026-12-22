@@ -4,10 +4,10 @@ import android.app.Application
 import android.app.ActivityManager
 import android.os.Process
 import android.util.Log
-import com.google.firebase.messaging.FirebaseMessaging
 import com.huawei.agconnect.AGConnectInstance
 import com.huawei.hms.aaid.HmsInstanceId
 import com.sinch.rtc.vvc.reference.app.BuildConfig
+import com.sinch.rtc.vvc.reference.app.application.fcm.FcmFidRegistry
 import com.sinch.rtc.vvc.reference.app.domain.push.PushProvider
 import com.sinch.rtc.vvc.reference.app.storage.prefs.SharedPrefsManager
 import kotlinx.coroutines.CoroutineScope
@@ -31,15 +31,7 @@ class RTCVoiceVideoReferenceApp : Application() {
         if (!isMainProcess()) return
 
         if (BuildConfig.FCM_AVAILABLE) {
-            try {
-                FirebaseMessaging.getInstance().token.addOnCompleteListener {
-                    if (it.isSuccessful) {
-                        prefsManager.fcmRegistrationToken = it.result.orEmpty()
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "FCM token prefetch failed", e)
-            }
+            FcmFidRegistry.getInstance(this).register()
         }
         if (BuildConfig.HMS_AVAILABLE) {
             CoroutineScope(Dispatchers.IO).launch {

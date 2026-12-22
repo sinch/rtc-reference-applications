@@ -28,7 +28,8 @@ fun CallItem.createSinchCall(callController: CallController, cli: String?): Call
         CallType.AppToConference -> callController.callConference(destination, cli)
         CallType.DialToPhone -> callController.dialPhoneNumber(
             destination,
-            DialPhoneNumberOptions(service, callerIdentifier)
+            (options as? DialPhoneNumberOptions ?: DialPhoneNumberOptions())
+                .let { it.copy(serviceId = service ?: it.serviceId, cli = callerIdentifier ?: it.cli) }
         )
         CallType.DialToSip -> callController.dialSip(
             destination,

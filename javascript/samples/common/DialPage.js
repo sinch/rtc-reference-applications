@@ -107,6 +107,38 @@ const initializePage = () => {
   document.getElementById("year").textContent = new Date().getFullYear();
 };
 
+const parseCallHeaders = (callHeaders) => {
+  if (callHeaders === undefined || callHeaders === null) {
+    return undefined;
+  }
+  if (Array.isArray(callHeaders)) {
+    return callHeaders.map((header) => {
+      if (
+        header === null ||
+        typeof header !== "object" ||
+        typeof header.key !== "string" ||
+        typeof header.value !== "string"
+      ) {
+        throw new Error(
+          'Each callHeaders entry needs string "key" and "value".',
+        );
+      }
+      return { key: header.key, value: header.value };
+    });
+  }
+  if (typeof callHeaders === "object") {
+    return Object.entries(callHeaders).map(([key, value]) => {
+      if (typeof value !== "string") {
+        throw new Error(`callHeaders value for "${key}" must be a string.`);
+      }
+      return { key, value };
+    });
+  }
+  throw new Error(
+    "callHeaders must be an object or an array of key/value objects.",
+  );
+};
+
 export const getDialOptions = () => {
   const parametersValue = document.getElementById("parameters")?.value.trim();
   let options = {};
@@ -124,6 +156,11 @@ export const getDialOptions = () => {
       typeof options !== "object"
     ) {
       throw new Error("Parameters must be a JSON object.");
+    }
+
+    const callHeaders = parseCallHeaders(options.callHeaders);
+    if (callHeaders !== undefined) {
+      options = { ...options, callHeaders };
     }
   }
 

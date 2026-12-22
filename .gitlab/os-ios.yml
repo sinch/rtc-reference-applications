@@ -8,7 +8,6 @@
 
 .build:ios:do:
   script:
-    - xcodebuild clean
-    - xcodebuild -scheme SinchReferenceApp
+    - xcodebuild -scheme SinchReferenceApp -derivedDataPath DerivedData
 
   interruptible: true

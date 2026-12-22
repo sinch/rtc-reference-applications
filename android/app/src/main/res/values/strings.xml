@@ -30,9 +30,10 @@
     <string name="service_id_hint">Service ID</string>
     <string name="dial_options_hint">Options (JSON)</string>
     <string name="dial_options_invalid">Invalid options: %s</string>
-    <string name="dial_options_example_sip">e.g. {\"transport\": \"TLS\", \"callHeaders\": {\"X-Custom\": \"value\"}}</string>
-    <string name="dial_options_example_voice_relay">e.g. {\"enableInterruptions\": true, \"ttsVoice\": \"alloy\", \"sttLanguage\": \"en-US\"}</string>
-    <string name="dial_options_example_stream">e.g. {\"streamOptions\": {\"codec\": \"PCMU\", \"sampleRate\": 8000}}</string>
+    <string name="dial_options_example_phone">e.g. {\"callHeaders\": [{\"key\": \"X-Custom\", \"value\": \"a\"}, {\"key\": \"X-Custom\", \"value\": \"b\"}]}</string>
+    <string name="dial_options_example_sip">e.g. {\"transport\": \"TLS\", \"callHeaders\": [{\"key\": \"X-Custom\", \"value\": \"a\"}, {\"key\": \"X-Custom\", \"value\": \"b\"}]}</string>
+    <string name="dial_options_example_voice_relay">e.g. {\"enableInterruptions\": true, \"ttsVoice\": \"alloy\", \"sttLanguage\": \"en-US\", \"callHeaders\": [{\"key\": \"X-Custom\", \"value\": \"a\"}]}</string>
+    <string name="dial_options_example_stream">e.g. {\"streamOptions\": {\"codec\": \"pcm\", \"sampleRate\": 8000}, \"callHeaders\": [{\"key\": \"X-Custom\", \"value\": \"a\"}]}</string>
     <string name="logged_in_template">Logged in as %s</string>
     <string name="version_text_template">Sinch - Version: %s</string>
 

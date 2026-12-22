@@ -15,11 +15,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.messaging.FirebaseMessaging
 import com.huawei.agconnect.AGConnectInstance
 import com.huawei.hms.aaid.HmsInstanceId
 import com.sinch.rtc.vvc.reference.app.BuildConfig
 import com.sinch.rtc.vvc.reference.app.R
+import com.sinch.rtc.vvc.reference.app.application.fcm.FcmFidRegistry
 import com.sinch.rtc.vvc.reference.app.application.service.SinchClientService
 import com.sinch.rtc.vvc.reference.app.application.service.SinchRegistrationStatus
 import com.sinch.rtc.vvc.reference.app.domain.calls.CallDao
@@ -31,9 +31,12 @@ import com.sinch.rtc.vvc.reference.app.domain.user.UserDao
 import com.sinch.rtc.vvc.reference.app.storage.prefs.SharedPrefsManager
 import com.sinch.rtc.vvc.reference.app.utils.jwt.getString
 import com.sinch.rtc.vvc.reference.app.utils.mvvm.SingleLiveEvent
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Date
 
 class LoginViewModel(
@@ -109,17 +112,22 @@ class LoginViewModel(
     }
 
     private fun loginWithFcm(username: String) {
-        if (prefsManager.fcmRegistrationToken.isEmpty()) {
-            FirebaseMessaging.getInstance().token.addOnCompleteListener {
-                if (it.isSuccessful) {
-                    prefsManager.fcmRegistrationToken = it.result.orEmpty()
-                    startRegistration(username)
-                } else {
-                    resetToIdleWithErrorMessage(getString(R.string.fcm_not_available))
-                }
-            }
-        } else {
+        val fidRegistry = FcmFidRegistry.getInstance(application)
+        if (fidRegistry.fid.value.isNotEmpty()) {
             startRegistration(username)
+            return
+        }
+        viewModelScope.launch {
+            val result = CompletableDeferred<String?>()
+            val fidWaiter = launch { result.complete(fidRegistry.fid.first { it.isNotEmpty() }) }
+            fidRegistry.register { result.complete(null) }
+            val fid = withTimeoutOrNull(LOGGING_TIMEOUT_MS) { result.await() }
+            fidWaiter.cancel()
+            if (fid.isNullOrEmpty()) {
+                resetToIdleWithErrorMessage(getString(R.string.fcm_not_available))
+            } else {
+                startRegistration(username)
+            }
         }
     }
 

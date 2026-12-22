@@ -20,6 +20,16 @@ class FcmListenerService : FirebaseMessagingService() {
         const val TAG = "FcmListenerService"
     }
 
+    override fun onRegistered(installationId: String) {
+        super.onRegistered(installationId)
+        FcmFidRegistry.getInstance(applicationContext).onRegistered(installationId)
+    }
+
+    override fun onUnregistered(installationId: String) {
+        super.onUnregistered(installationId)
+        FcmFidRegistry.getInstance(applicationContext).onUnregistered(installationId)
+    }
+
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
         Log.d(TAG, "onMessageReceived called with $remoteMessage")
